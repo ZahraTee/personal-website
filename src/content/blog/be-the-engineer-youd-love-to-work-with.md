@@ -24,7 +24,7 @@ So what does this considerateness look like in practice? Here are some examples:
   - Fixing the bug yourself if it's trivially solvable.
 - Making a decent effort to figure out something by yourself before resorting to asking for help.
 
-In doing these sorts of things, you exchange some of your own time, effort and scope for direct short-term impact for the sake of a smoother-running team. There's definitely a balance to be struck here – you should not be tanking progress on your own work given that that's what you're being relied upon to do. However, as part of the process of doing your own work, there are many small choices and efforts you can make every day to prevent that from causing unnecessary isssues for your colleagues while they try to do the same.
+In doing these sorts of things, you exchange some of your own time, effort and scope for direct short-term impact for the sake of a smoother-running team. There's definitely a balance to be struck here – you should not be tanking progress on your own work given that that's what you're being relied upon to do. However, as part of the process of doing your own work, there are many small choices and efforts you can make every day to prevent that from causing unnecessary issues for your colleagues while they try to do the same.
 
 Giving yourself some slack time to deal with unplanned work instead of constantly keeping your work queue at 100% capacity is also an important strategy to learn to maintain your performance for the long term, and that's when you can practice some of these behaviours that are less directly-related to your own tasks. Combined, these efforts help to train your muscles in a plethora of areas: communication, debugging, prioritization, business thinking and self-reliance.
 
