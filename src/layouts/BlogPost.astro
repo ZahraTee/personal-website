@@ -7,10 +7,11 @@ import { getReadingTime } from "../utils/getReadingTime";
 
 type Props = {
     body: CollectionEntry<"blog">["body"];
+    slug: CollectionEntry<"blog">["slug"];
 } & CollectionEntry<"blog">["data"];
 
-const ogImage = "og-image.png";
-const { title, description, pubDate, updatedDate, body } = Astro.props;
+const { title, description, pubDate, updatedDate, body, slug } = Astro.props;
+const ogImage = `/blog/${slug}/og-image.png`;
 
 const readingTime = getReadingTime(body);
 ---
