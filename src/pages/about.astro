@@ -9,8 +9,17 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
     <head>
         <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
         <style>
+            body {
+                padding-top: 1.5em;
+            }
+            .about-page > :global(header) {
+                position: relative;
+                top: auto;
+            }
             main {
+                display: flow-root;
                 font-size: 16px;
+                margin-block: 3em 1.5em;
             }
             h1 {
                 font-size: 5em;
@@ -31,75 +40,95 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
                 background-color: var(--link-color);
                 animation: blink 1s step-start 0s infinite;
             }
-            img {
-                border-radius: 100px;
-                position: absolute;
-                z-index: -1;
-                left: calc(((100% - 45ch) / 3));
-                top: 5em;
-                height: 400px;
-                filter: blur(0.1px) sepia(0.5) brightness(0.4) contrast(0.9);
-                mix-blend-mode: lighten;
-            }
             .about {
-                max-width: 45ch;
-                margin-left: calc(((100% - 45ch) / 2) + 90px);
-                line-height: 1.6;
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr);
+                align-items: center;
+                gap: 2em;
             }
-
-            @media (max-width: 720px) {
-                img {
-                    visibility: hidden;
+            .about h2 {
+                margin-top: 0;
+            }
+            .bg {
+                width: fit-content;
+            }
+            img {
+                max-height: 400px;
+            }
+            .image-frame > img:hover {
+                filter: grayscale(1) contrast(1.2) brightness(0.62)
+                    url(#pixelate);
+            }
+            @media (max-width: 600px) {
+                main {
+                    margin-block: 2em 3.5em;
                 }
                 .about {
-                    margin: 0 auto;
+                    grid-template-columns: minmax(0, max-content);
+                    justify-content: center;
+                }
+                .about-copy {
+                    /* Let the image determine the width of the column. */
+                    contain: inline-size;
                 }
             }
         </style>
     </head>
-    <body class="index">
+    <body class="about-page">
         <Header />
         <main>
             <section class="about">
-                <h2>Hey, I'm Zahra.</h2>
-                <p>
-                    I'm a software engineer based in London, UK with 9 years of
-                    experience: mostly for web, with a mix of product
-                    engineering and engineering enablement. Right now I'm
-                    working on AI-native dev tooling and co-leading the Product
-                    Infra team at <a href="https://tessl.io/">Tessl</a>.
-                </p>
-                <p>
-                    Previously, I worked on frontend infrastructure at <a
-                        href="https://amplitude.com/">Amplitude</a
-                    > after a couple of years in the Data Governance team, where
-                    I garnered a reputation for productivity and esoteric bug-slaying.
-                    I've also worked at companies like <a
-                        href="https://www.bloomberg.com/professional/products/bloomberg-terminal/access/bloomberg-professional-app/"
-                        >Bloomberg</a
-                    >, <a href="https://www.synthace.com">Synthace</a> and <a
-                        href="https://www.hashicorp.com/">HashiCorp</a
-                    >. Before all of that, I studied Computer Science at UCL.
-                </p>
-                <p>
-                    While I'm at home with sinking my teeth into interesting
-                    technical problems, I also like to zoom out and think
-                    strategically about how to cultivate effective engineering
-                    practice and culture inside organisations as they grow and
-                    shift over time. You can find some writing about that on my <a
-                        href="/blog">blog</a
-                    >.
-                </p>
+                <div class="bg image-frame">
+                    <img src="/minime.png" />
+                </div>
+                <div class="about-copy">
+                    <h2>Hey, I'm Zahra.</h2>
+                    <p>
+                        I'm a software engineer, possible personality hire and
+                        lifelong Londoner. I currently work on Backend Platform
+                        at Vanta, after several years of moving back and forth
+                        between building product and improving developer
+                        productivity.
+                    </p>
+                    <p></p>
+                    <p>
+                        Occasionally, I write. And <i>sometimes</i>, I even
+                        manage to talk myself into sharing it online. On the
+                        rare occasion that happens, this is where you'll find
+                        it.
+                    </p>
+                    <!-- <p>
+                        I'm a London-based software engineer with 9 years of
+                        experience: mostly web and product engineering with some
+                        engineering enablement thrown in.
+                    </p>
+                    <p>
+                        Previously, I worked on frontend infrastructure at <a
+                            href="https://amplitude.com/">Amplitude</a
+                        > after a couple of years in the Data Governance team. I've also
+                        worked at companies like <a
+                            href="https://www.bloomberg.com/professional/products/bloomberg-terminal/access/bloomberg-professional-app/"
+                            >Bloomberg</a
+                        >, <a href="https://www.synthace.com">Synthace</a> and <a
+                            href="https://www.hashicorp.com/">HashiCorp</a
+                        >. Before all of that, I studied Computer Science at UCL.
+                    </p>
+                    <p>
+                        As well as accumulating green squares, I also like to zoom
+                        out and think strategically about how to cultivate effective
+                        engineering practice and culture inside organisations as
+                        they grow and shift over time. You can find some writing
+                        about that on my <a href="/blog">blog</a>.
+                    </p>
 
-                <p>
-                    If you do happen to find any of that captivating enough to
-                    want to get in touch, you can <a
-                        href="mailto:zahratee@gmail.com">email me</a
-                    >.
-                </p>
+                    <p>
+                        If you do happen to find any of that captivating enough to
+                        want to get in touch, you can <a
+                            href="mailto:zahratee@gmail.com">email me</a
+                        >.
+                    </p> -->
+                </div>
             </section>
         </main>
-
-        <img src="/moi.jpg" />
     </body>
 </html>

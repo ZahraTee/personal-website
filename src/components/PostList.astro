@@ -19,14 +19,13 @@ const posts = (await getCollection("blog"))
     .posts table {
         width: fit-content;
         border-collapse: separate;
-        border-spacing: 0.5em 1.75em;
+        border-spacing: 0.5em var(--posts-row-spacing, 1.75em);
     }
     h3 {
         display: inline-block;
     }
     .date {
-        width: 9ch;
-        font-weight: 300;
+        width: 11ch;
     }
     tr {
         vertical-align: top;

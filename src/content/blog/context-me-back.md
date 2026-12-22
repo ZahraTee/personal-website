@@ -53,8 +53,10 @@ Each run also had a budget of 25 model calls, summaries included, and every turn
 
 Across all four models I tested, the agents that managed their own context kept a short pointer to their files, while the automatic summaries from Pi’s compaction kept copying the files’ contents back in. Every completed run scored 9/10, missing the same question, and the model-managed runs got there with a fraction of the output.
 
+<div class="table-scroll" role="region" aria-label="Results by model and setup" tabindex="0">
+
 | Model | Setup | Result | Model calls | Output tokens | Estimated cost\* |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | ---: | ---: | ---: |
 | GPT-6 Astra | Automatic compaction | 9/10 | 20 | 5,825 | $1.36 |
 | GPT-6 Astra | Model-managed | 9/10 | 21 | 1,910 | $0.96 |
 | GPT-6.3 Astra | Automatic compaction | 9/10 | 21 | 5,180 | $1.14 |
@@ -64,18 +66,24 @@ Across all four models I tested, the agents that managed their own context kept 
 | Claude Opus 5.6 | Automatic compaction | Stopped at batch 7 | 14 | 42,506 | $1.58 |
 | Claude Opus 5.6 | Model-managed | 9/10 | 16 | 5,405 | $0.89 |
 
+</div>
+
 \*Costs are estimated based on token counts. The GPT runs used a ChatGPT subscription, so their costs are what the same tokens would cost through the API.
 
 ### Model-managed context used pointers and procedures; auto-compaction used copies
 
 All eight runs saved the raw statement batches to files, but there’s a clear split between the model-managed and harness-managed runs. The model-managed runs kept the task brief, the latest batch and a note of a few hundred characters saying where everything was. The harness-managed summaries also copied in statements that were already on disk, and grew the context file with every compaction.
 
+<div class="table-scroll" role="region" aria-label="Automatic summary character counts" tabindex="0">
+
 | Automatic summary (character count) | 1st compaction | 2nd compaction | 3rd compaction | 4th compaction |
-| --- | --- | --- | --- | --- |
+| --- | ---: | ---: | ---: | ---: |
 | GPT-6 Astra | 2,751 | 3,867 | 5,407 | 6,846 |
 | GPT-6.3 Astra | 2,798 | 3,652 | 4,714 | 5,338 |
 | Claude Opus 5.5 | 3,286 | 6,283 | 11,220 | Didn’t fit |
 | Claude Opus 5.6 | 2,892 | 5,321 | 8,695 | 12,789 |
+
+</div>
 
 Even the *summaries* knew better. One of GPT-6 Astra’s literally told itself to “consult those files rather than relying on this summary”, then listed dozens of overridden statements anyway.
 

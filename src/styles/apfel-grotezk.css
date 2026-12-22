@@ -1,0 +1,7 @@
+@font-face {
+    font-family: "Apfel Grotezk";
+    src: url("/fonts/ApfelGrotezk-Regular.woff") format("woff");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+}
