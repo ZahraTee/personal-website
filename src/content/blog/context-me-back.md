@@ -1,8 +1,8 @@
 ---
-title: "(Con)text me back"
+title: "Context me back"
 description: "What does a frontier model do when you hand it control of its own context management?"
 pubDate: "Dec 22 2026"
-draft: true
+draft: false
 ---
 
 I’m not *usually* the kind of engineer to obsess over tools, but lately, I’ve been enjoying Cursor Projects[^1]. The focal point of its UX is a single coordinator per project, which you chat to for days, weeks, even months. It feels seamless and is a far cry from the days of early 2026, when the threat of reaching the end of the context window still loomed large over many agent chats.
