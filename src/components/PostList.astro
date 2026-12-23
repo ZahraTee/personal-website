@@ -14,18 +14,18 @@ const posts = (await getCollection("blog"))
         max-width: 720px;
         width: fit-content;
         max-width: 100%;
-        margin: auto;
     }
     .posts table {
         width: fit-content;
         border-collapse: separate;
-        border-spacing: 0.5em var(--posts-row-spacing, 1.75em);
+        border-spacing: 0.5em var(--posts-row-spacing, 1.25em);
     }
     h3 {
         display: inline-block;
+        margin: 0.5em;
     }
     .date {
-        width: 11ch;
+        width: 10ch;
     }
     tr {
         vertical-align: top;
@@ -55,39 +55,32 @@ const posts = (await getCollection("blog"))
     <h3>{title ?? "Posts"}</h3>
     <table>
         <tbody>
-            {
-                posts
-                    .slice(
-                        0,
-                        Math.min(
-                            limit ?? Number.MAX_SAFE_INTEGER,
-                            posts.length,
-                        ),
-                    )
-                    .map((post) => (
-                        <tr>
-                            <>
-                                <td class="date">
-                                    <FormattedDate date={post.data.pubDate} />
-                                </td>
-                                <td class="title">
-                                    <a href={`/blog/${post.slug}/`}>
-                                        {post.data.title}
-                                    </a>
-                                </td>
-                            </>
-                        </tr>
-                    ))
-            }
-            {
-                limit && posts.length > limit ? (
+            {posts
+                .slice(
+                    0,
+                    Math.min(limit ?? Number.MAX_SAFE_INTEGER, posts.length),
+                )
+                .map((post) => (
                     <tr>
-                        <td colspan="2">
-                            <a href="/blog">See more</a>
-                        </td>
+                        <>
+                            <td class="date">
+                                <FormattedDate date={post.data.pubDate} />
+                            </td>
+                            <td class="title">
+                                <a href={`/blog/${post.slug}/`}>
+                                    {post.data.title}
+                                </a>
+                            </td>
+                        </>
                     </tr>
-                ) : undefined
-            }
+                ))}
+            {limit && posts.length > limit ? (
+                <tr>
+                    <td colspan="2">
+                        <a href="/blog">See more</a>
+                    </td>
+                </tr>
+            ) : undefined}
         </tbody>
     </table>
 </section>
