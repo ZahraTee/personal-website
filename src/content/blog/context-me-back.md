@@ -7,7 +7,7 @@ draft: false
 
 I’m not *usually* the kind of engineer to obsess over tools, but lately, I’ve been enjoying Cursor Projects[^1]. The focal point of its UX is a single coordinator per project, which you chat to for days, weeks, even months. It feels seamless and is a far cry from the days of early 2026, when the threat of reaching the end of the context window still loomed large over many agent chats.
 
-In the last year, an immense amount of research and experimentation has gone into building harnesses and interfaces, resulting in increasingly powerful and intuitive agentic coding products. But recently, Microsoft Research released a paper on [Freehand](https://microsoft.github.io/FreeHand/), a harness they built to test whether The Bitter Lesson was finally ready to cannibalise *harness engineering itself*. The results showed that handing off harness responsibilities to frontier models leads to faster, better and cheaper results.
+In the last year, an immense amount of research and experimentation has gone into building harnesses and interfaces, resulting in increasingly powerful and intuitive agentic coding products. But recently, Microsoft Research released a paper on [Freehand](https://microsoft.github.io/FreeHand/), a harness they built to test whether [The Bitter Lesson](https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf) was finally ready to cannibalise *harness engineering itself*. The results showed that handing off harness responsibilities to frontier models leads to faster, better and cheaper results.
 
 Suddenly, our inability to peek under the hood of closed-source agents just became far less envy-inducing... now we can just watch what the frontier models decide to do instead. In that vein, I decided to try running a small experiment to see how exactly agents approach managing their context (or “working memory”, as the Freehand paper puts it).
 
@@ -23,7 +23,7 @@ Freehand changes a bunch of things at once:
 Rather than take all that on at once, I decided to look at the effects of changing only two things.
 
 1. **Context management**: This is the main change and the only difference between the two setups I used. One uses Pi’s automatic compaction; the other lets the model manage its own transcript.
-2. **The toolset**: A secondary change was limiting both setups to a single tool, like Freehand. More details on that below!
+2. **The tools**: A secondary change was limiting both setups to a single tool, like Freehand. More details on that below!
 
 ## The setup
 
@@ -68,7 +68,7 @@ Across all four models I tested, the agents that managed their own context kept 
 
 </div>
 
-\*Costs are estimated based on token counts. The GPT runs used a ChatGPT subscription, so their costs are what the same tokens would cost through the API.
+<figure>*Costs are estimated based on token counts. The GPT runs used a ChatGPT subscription, so their costs are what the same tokens would cost through the API.</figure>
 
 ### Model-managed context used pointers and procedures; auto-compaction used copies
 
@@ -76,7 +76,7 @@ All eight runs saved the raw statement batches to files, but there’s a clear s
 
 <div class="table-scroll" role="region" aria-label="Automatic summary character counts" tabindex="0">
 
-| Automatic summary (character count) | 1st compaction | 2nd compaction | 3rd compaction | 4th compaction |
+| Summary character count | Compaction 1 | Compaction 2 | Compaction 3 | Compaction 4 |
 | --- | ---: | ---: | ---: | ---: |
 | GPT-6 Astra | 2,751 | 3,867 | 5,407 | 6,846 |
 | GPT-6.3 Astra | 2,798 | 3,652 | 4,714 | 5,338 |
@@ -137,6 +137,6 @@ Want to check out the code? You can find it [here](https://github.com/ZahraTee/c
 
 [^1]: I know, I know. I still call X “Twitter” and Meta “Facebook”, okay?
 
-[^2]: MemoryAgentBench calls these “facts”, but I subscribe to the idea that facts are things that are actually true.
+[^2]: MemoryAgentBench calls these “facts”, but I subscribe to the view that facts are things that are actually true.
 
-[^3]: With apologies to Steps and the British public.
+[^3]: With apologies to Steps, The Bee Gees and the British public.
