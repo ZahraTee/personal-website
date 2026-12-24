@@ -1,6 +1,6 @@
 ---
 title: "Context me back"
-description: "What does a frontier model do when you hand it control of its own context management?"
+description: "A tiny experiment into what frontier models do when you hand them control of their own context management."
 pubDate: "Dec 22 2026"
 draft: false
 ---

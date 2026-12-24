@@ -1,6 +1,6 @@
 ---
 title: "Shipping incrementally"
-description: "On software engineering's equivalent of maintaining a sufficient fibre intake."
+description: "We rarely nail everything on the first attempt, so let's talk about why and how you should stop trying."
 pubDate: "Jun 15 2024"
 ---
 

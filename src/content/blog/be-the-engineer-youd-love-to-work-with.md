@@ -1,6 +1,6 @@
 ---
 title: "Be the engineer you'd love to work with"
-description: "The small things you do for teammates can matter more than you realize"
+description: "The small things you do for teammates can matter more than you realise."
 pubDate: "Aug 30 2025"
 ---
 

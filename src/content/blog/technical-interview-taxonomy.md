@@ -1,6 +1,6 @@
 ---
 title: "A taxonomy of technical interviews"
-description: "Anecdata and observed details of engineering-focusses interview formats from two dozen companies' processes."
+description: "Anecdata and observed details of engineering-focussed interview formats from two dozen companies."
 pubDate: "Jul 29 2024"
 ---
 
