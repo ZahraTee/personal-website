@@ -40,20 +40,17 @@ const posts = (await getCollection("blog"))
 
     @media (max-width: 720px) {
         .posts {
-            width: 500px;
+            max-width: min(100%, 500px);
+            margin-inline: auto;
         }
         td {
-            font-size: 0.875em;
-            vertical-align: middle;
+            vertical-align: top;
         }
-    }
-
-    @media (max-width: 400px) {
         .date {
-            display: none;
+            font-size: 0.875em;
         }
-        li {
-            flex-direction: column;
+        .date.descriptions-visible {
+            width: 6ch;
         }
     }
 </style>
@@ -70,7 +67,9 @@ const posts = (await getCollection("blog"))
                 .map((post) => (
                     <tr>
                         <>
-                            <td class="date">
+                            <td
+                                class={`date${showDescriptions ? " descriptions-visible" : ""}`}
+                            >
                                 <FormattedDate date={post.data.pubDate} />
                             </td>
                             <td class="title">

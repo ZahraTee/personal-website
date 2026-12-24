@@ -20,7 +20,9 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
             main {
                 display: flow-root;
                 font-size: 16px;
-                margin-block: 3em 1.5em;
+                width: calc(100% - 3em);
+                margin-inline: auto;
+                margin-block: var(--page-block-spacing);
             }
             h1 {
                 font-size: 5em;
@@ -45,20 +47,14 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
                 display: grid;
                 grid-template-columns: auto minmax(0, 1fr);
                 align-items: center;
-                gap: 3em;
+                gap: 2.5em;
             }
             .about h2 {
                 margin-top: 0;
             }
-            .bg {
-                width: fit-content;
-            }
-            img {
-                max-height: 400px;
-            }
-            .image-frame > img:hover {
-                filter: grayscale(1) contrast(1.2) brightness(0.62)
-                    url(#pixelate);
+            .portrait img {
+                max-height: calc(400px - 2 * var(--image-frame-border-width));
+                max-width: 35vw;
             }
             .icon-link {
                 border-bottom: none;
@@ -70,13 +66,9 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
             .social-links {
                 display: flex;
                 gap: 0.5em;
-                justify-items: center;
                 margin-top: 1.5em;
             }
             @media (max-width: 600px) {
-                main {
-                    margin-block: 2em 3.5em;
-                }
                 .about {
                     grid-template-columns: minmax(0, max-content);
                     justify-content: center;
@@ -84,14 +76,22 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
                 .about-copy {
                     contain: inline-size;
                 }
+                .social-links {
+                    justify-content: center;
+                    margin-top: 2em;
+                }
+                .portrait img {
+                    max-width: unset;
+                    width: 100%;
+                }
             }
         </style>
     </head>
     <body class="about-page">
         <Header />
-        <main>
+        <main class="page-content">
             <section class="about">
-                <div class="bg image-frame">
+                <div class="portrait image-frame">
                     <img src="/minime.png" />
                 </div>
                 <div class="about-copy">

@@ -21,6 +21,8 @@
         "Atkinson Hyperlegible Next", -apple-system, system-ui,
         BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
         sans-serif;
+    --page-block-spacing: 3em 2em;
+    --image-frame-border-width: 4px;
 }
 
 * {
@@ -63,7 +65,7 @@ article h3,
 article h4,
 article h5,
 article h6 {
-    margin: 2em 0 1em;
+    margin: 1.5em 0 0;
 }
 
 strong,
@@ -102,17 +104,17 @@ img {
 }
 .image-frame > img {
     display: block;
-    border: 4px solid var(--text-color);
+    border: var(--image-frame-border-width) solid var(--text-color);
     box-shadow: 8px 8px var(--text-color);
     mix-blend-mode: hard-light;
     filter: grayscale(1) contrast(1.2) brightness(0.62);
     background: var(--bg-color);
 }
 figure {
-    font-size: 1.125em;
-    font-family: var(--heading-font-family);
-    font-weight: 425;
-    color: #dcafff;
+    margin: 0;
+    font-size: 0.875em;
+    font-family: var(--body-font-family);
+    font-style: italic;
 }
 :not(pre) > code {
     padding: 0.1em 0.3em;
@@ -141,7 +143,6 @@ blockquote:not(.twitter-tweet, .bluesky-embed) {
     background: color-mix(in srgb, var(--text-color) 6%, transparent);
     padding: 0.75em 1em;
     margin: 1.25em 0;
-    font-size: 1.125em;
     font-style: italic;
 }
 blockquote:not(.twitter-tweet, .bluesky-embed) > :first-child {
@@ -197,6 +198,12 @@ main {
         padding: 0;
         margin: 0;
         width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-content {
+        --page-block-spacing: 3em 3.5em;
     }
 }
 

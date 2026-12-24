@@ -148,6 +148,10 @@ const patterns =
             transparent
         );
     }
+    .hide-bottom .bottom-sweep,
+    .hide-bottom .bottom-band {
+        display: none;
+    }
     .stripe {
         position: fixed;
         inset-block: 0;
@@ -202,8 +206,17 @@ const patterns =
     }
 
     @media (max-width: 720px) {
+        :global(body.index) {
+            isolation: isolate;
+        }
         .bottom-sweep {
             display: none;
+        }
+        .bottom-band {
+            position: fixed;
+            inset-inline: 0;
+            bottom: 0;
+            z-index: -1;
         }
         .bottom-band .row {
             justify-content: center;
@@ -249,10 +262,21 @@ const patterns =
 </style>
 
 <script>
-    //const symbols = [...".,∘◦○+−×◇*~^@"];
-    // const symbols = [..."   ˙˚•'+✦~⋆.˚໑ ݁༝ ۫ ׅ ⊹ ࣪ ˖"];
     const symbols = [..."    . ݁₊⊹˖｡･ﾟ₊⟡⋆∘◦˚*×"];
     const swapInterval = 150;
+
+    function isIosSafari() {
+        const { userAgent, maxTouchPoints } = navigator;
+        // iPad Safari can report the same user agent as Safari on a Mac.
+        const isIos =
+            /\b(iPhone|iPad|iPod)\b/.test(userAgent) ||
+            (/\bMacintosh\b/.test(userAgent) && maxTouchPoints > 1);
+        return (
+            isIos &&
+            /\bVersion\/\S+.*\bSafari\//.test(userAgent) &&
+            !/\b(CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo)\//.test(userAgent)
+        );
+    }
 
     function pickSymbol(cell: Element) {
         const column = Number(cell.getAttribute("data-symbol"));
@@ -304,6 +328,13 @@ const patterns =
                 }
 
                 connectedCallback() {
+                    if (
+                        this.classList.contains("homepage-symbols") &&
+                        isIosSafari()
+                    ) {
+                        this.classList.add("hide-bottom");
+                    }
+
                     for (const cell of this.querySelectorAll("[data-symbol]")) {
                         if (!cell.textContent) pickSymbol(cell);
                     }

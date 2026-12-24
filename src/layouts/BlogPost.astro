@@ -4,6 +4,7 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import FormattedDate from "../components/FormattedDate.astro";
 import { getReadingTime } from "../utils/getReadingTime";
+import CornerSymbols from "../components/CornerSymbols.astro";
 
 type Props = {
     body: CollectionEntry<"blog">["body"];
@@ -37,7 +38,7 @@ const readingTime = getReadingTime(body);
                 width: calc(100% - 2em);
                 max-width: 65ch;
                 margin: auto;
-                padding: 3em 3em 10em 3em;
+                padding: 3em;
                 line-height: 1.6;
             }
             .title {
@@ -98,7 +99,7 @@ const readingTime = getReadingTime(body);
                 font-variant-numeric: tabular-nums;
             }
             .prose :global(.table-scroll th, .table-scroll td) {
-                padding: 0.65em 0.8em;
+                padding: 0.25em 0.5em;
                 vertical-align: top;
             }
             .prose :global(.table-scroll thead) {
@@ -165,7 +166,7 @@ const readingTime = getReadingTime(body);
                         <FormattedDate date={pubDate} />
                         {updatedDate && (
                             <>
-                                <span>•</span>
+                                <span aria-hidden>•</span>
                                 <div class="last-updated-on">
                                     Last updated on{" "}
                                     <FormattedDate date={updatedDate} />
@@ -182,5 +183,6 @@ const readingTime = getReadingTime(body);
                 </div>
             </article>
         </main>
+        <CornerSymbols variant="stripes" />
     </body>
 </html>

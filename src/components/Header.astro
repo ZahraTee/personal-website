@@ -39,6 +39,7 @@ const { hideTitle } = Astro.props;
     }
     nav {
         font-family: var(--heading-font-family);
+        font-size: 1rem;
         display: flex;
         align-items: baseline;
         justify-content: space-between;
@@ -80,25 +81,24 @@ const { hideTitle } = Astro.props;
             left: auto;
             margin-inline-end: 1em;
         }
+    }
+
+    @media (max-width: 720px) {
         nav a {
-            padding: 0.5em 0.25em;
+            font-size: 1em;
+        }
+    }
+
+    @media (max-width: 375px) {
+        header:not(.mini) {
+            padding-inline: 0.5em;
+        }
+        header:not(.mini) nav a {
+            padding-inline: 0.25em;
         }
     }
 </style>
 <ViewTransitions />
-<svg style="position: fixed;">
-    <filter id="pixelate" x="0" y="0">
-        <feFlood x="3" y="3" height="0.25" width="0.25"></feFlood>
-
-        <feComposite width="3" height="3"></feComposite>
-
-        <feTile result="a"></feTile>
-
-        <feComposite in="SourceGraphic" in2="a" operator="in"></feComposite>
-
-        <feMorphology operator="dilate" radius="1.5"></feMorphology>
-    </filter>
-</svg>
 
 <header class={hideTitle ? "mini" : ""} view-transition-name="header">
     <nav>
@@ -107,7 +107,7 @@ const { hideTitle } = Astro.props;
                 <a href="/">{SITE_TITLE}</a>
             </h2>
         )}
-        <div class="internal-links">
+        <div class={`internal-links${hideTitle ? " no-title" : ""}`}>
             <HeaderLink href="/blog">Blog</HeaderLink>
             <HeaderLink href="/projects">Projects</HeaderLink>
             <HeaderLink href="/about">About</HeaderLink>
