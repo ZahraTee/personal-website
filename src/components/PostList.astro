@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import FormattedDate from "./FormattedDate.astro";
 
-const { title, limit } = Astro.props;
+const { title, limit, showDescriptions } = Astro.props;
 
 const posts = (await getCollection("blog"))
     .filter((p) => p.data.draft !== true)
@@ -26,6 +26,13 @@ const posts = (await getCollection("blog"))
     }
     .date {
         width: 10ch;
+        font-size: 0.875em;
+        padding-top: 0.25em;
+    }
+    .description {
+        margin: 0.25em 0;
+        font-size: 0.875em;
+        max-width: 40ch;
     }
     tr {
         vertical-align: top;
@@ -70,6 +77,11 @@ const posts = (await getCollection("blog"))
                                 <a href={`/blog/${post.slug}/`}>
                                     {post.data.title}
                                 </a>
+                                {showDescriptions && (
+                                    <p class="description">
+                                        {post.data.description}
+                                    </p>
+                                )}
                             </td>
                         </>
                     </tr>
