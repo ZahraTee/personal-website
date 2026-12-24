@@ -1,5 +1,6 @@
 ---
 import BaseHead from "../../components/BaseHead.astro";
+import CornerSymbols from "../../components/CornerSymbols.astro";
 import Header from "../../components/Header.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
 import PostList from "../../components/PostList.astro";
@@ -50,5 +51,6 @@ import PostList from "../../components/PostList.astro";
         <main>
             <PostList showDescriptions />
         </main>
+        <CornerSymbols variant="stripes" />
     </body>
 </html>

@@ -17,7 +17,7 @@ const { hideTitle } = Astro.props;
         top: 1.5em;
         z-index: 1;
         border-radius: 2em;
-        background: rgb(34 34 34 / 16%);
+        background: rgb(34 34 34 / 10%);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
         box-shadow:
@@ -58,21 +58,17 @@ const { hideTitle } = Astro.props;
     nav a.active:hover::after {
         background-color: var(--link-color);
     }
+    .internal-links {
+        display: flex;
+    }
     .internal-links a {
         text-transform: lowercase;
     }
-    /*.internal-links a::before {
-        content: "/";
-    }*/
     nav a.active {
         border-bottom-color: var(--link-color);
     }
     nav a:hover {
         border-bottom-color: currentColor;
-    }
-    .social-links,
-    .social-links a {
-        display: flex;
     }
 
     @media (max-width: 820px) {
@@ -106,13 +102,11 @@ const { hideTitle } = Astro.props;
 
 <header class={hideTitle ? "mini" : ""} view-transition-name="header">
     <nav>
-        {
-            !hideTitle && (
-                <h2>
-                    <a href="/">{SITE_TITLE}</a>
-                </h2>
-            )
-        }
+        {!hideTitle && (
+            <h2>
+                <a href="/">{SITE_TITLE}</a>
+            </h2>
+        )}
         <div class="internal-links">
             <HeaderLink href="/blog">Blog</HeaderLink>
             <HeaderLink href="/projects">Projects</HeaderLink>
